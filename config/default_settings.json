@@ -1,0 +1,9 @@
+{
+    "reminder_minutes_before": 15,
+    "sound_enabled": true,
+    "auto_start": false,
+    "window_opacity": 1.0,
+    "shortcut_show_panel": "Ctrl+Shift+A",
+    "pet_mood": 100,
+    "theme": "light"
+}

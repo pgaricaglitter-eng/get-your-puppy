@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+frames/*.png
+frames/*.gif
+frames/*.webp
+sounds/*
+!sounds/.gitkeep
+!frames/.gitkeep

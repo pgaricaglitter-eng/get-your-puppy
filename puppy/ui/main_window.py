@@ -88,6 +88,7 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(input_frame)
         
         self.todo_list = QListWidget()
+        self.todo_list.setSelectionMode(QListWidget.SingleSelection)
         self.todo_list.setFont(QFont("Microsoft YaHei", 13))
         self.todo_list.setStyleSheet("""
             QListWidget {
@@ -191,21 +192,37 @@ class MainWindow(QMainWindow):
         layout.addWidget(priority_label)
         
         title_label = QLabel(todo.title)
-        title_label.setFont(QFont("Microsoft YaHei", 12))
+        title_label.setFont(QFont("Microsoft YaHei", 13))
         title_label.setStyleSheet("color: #2c3e50;")
         if todo.is_completed:
-            title_label.setStyleSheet("text-decoration: line-through; color: #95a5a6; font-size: 12px;")
+            title_label.setStyleSheet("text-decoration: line-through; color: #95a5a6; font-size: 13px;")
         layout.addWidget(title_label)
         
         layout.addStretch()
         
         if todo.due_date:
             due_label = QLabel(todo.due_date.strftime("%m-%d %H:%M"))
-            due_label.setFont(QFont("Microsoft YaHei", 12))
+            due_label.setFont(QFont("Microsoft YaHei", 13))
             
-            due_label.setStyleSheet("color: #888888; font-size: 12px;")
+            due_label.setStyleSheet("color: #888888; font-size: 13px;")
             
             layout.addWidget(due_label)
+        
+        delete_btn = QPushButton("🗑️")
+        delete_btn.setFixedSize(28, 28)
+        delete_btn.setStyleSheet("""
+            QPushButton {
+                border: none;
+                background: transparent;
+                font-size: 16px;
+            }
+            QPushButton:hover {
+                background-color: #e74c3c;
+                border-radius: 14px;
+            }
+        """)
+        delete_btn.clicked.connect(lambda: self.delete_todo_by_id(todo.id))
+        layout.addWidget(delete_btn)
         
         return widget
     
@@ -244,11 +261,11 @@ class MainWindow(QMainWindow):
             self.load_todos()
     
     def delete_selected_todo(self):
-        current_item = self.todo_list.currentItem()
-        if current_item:
-            todo_id = current_item.data(Qt.UserRole)
-            self.todo_service.delete_todo(todo_id)
-            self.load_todos()
+        pass
+    
+    def delete_todo_by_id(self, todo_id):
+        self.todo_service.delete_todo(todo_id)
+        self.load_todos()
     
     def on_show_completed_changed(self):
         self.load_todos()
